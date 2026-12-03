@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__ . '/../inc/init.php'; wajib_admin();
+$judulHalaman='Transaksi Duitku';
+$data=db()->query('SELECT p.*,u.nama AS nama_pemilih,k.nama AS nama_kontestan FROM payment_orders p JOIN users u ON u.id=p.user_id JOIN kontestan k ON k.id=p.kontestan_id ORDER BY p.id DESC LIMIT 300')->fetchAll();
+require __DIR__ . '/../inc/header.php';
+?>
+<section class="container py-5"><div class="row g-4"><div class="col-lg-3"><?php require __DIR__ . '/_sidebar.php'; ?></div><div class="col-lg-9"><h1 class="admin-content-title mb-4">Transaksi Pembayaran Duitku</h1><div class="surface-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nomor Transaksi</th><th>Pemilih</th><th>Finalis</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Tanggal</th></tr></thead><tbody><?php foreach($data as $p): ?><tr><td class="fw-bold"><?= e($p['merchant_order_id']) ?><div class="small-muted"><?= e($p['duitku_reference']??'') ?></div></td><td><?= e($p['nama_pemilih']) ?></td><td><?= e($p['nama_kontestan']) ?><div class="small-muted"><?= e($p['kategori']) ?></div></td><td><?= rupiah((int)$p['amount']) ?></td><td><?= e($p['payment_method']) ?></td><td><span class="badge-status <?= $p['status']==='Berhasil'?'badge-berhasil':($p['status']==='Menunggu'?'badge-menunggu':'badge-gagal') ?>"><?= e($p['status']) ?></span></td><td><?= e(date('d/m/Y H:i',strtotime($p['created_at']))) ?></td></tr><?php endforeach; ?><?php if(!$data): ?><tr><td colspan="7" class="text-center text-muted py-4">Belum ada transaksi.</td></tr><?php endif; ?></tbody></table></div></div></div></div></section>
+<?php require __DIR__ . '/../inc/footer.php'; ?>

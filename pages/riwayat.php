@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__ . '/../inc/init.php'; wajib_login();
+if (pengguna()['role'] !== 'pemilih') redirect('admin/dashboard.php');
+$judulHalaman='Riwayat Pemilih';
+$s=db()->prepare('SELECT p.*,k.nama AS nama_kontestan,k.nomor_peserta FROM payment_orders p JOIN kontestan k ON k.id=p.kontestan_id WHERE p.user_id=? ORDER BY p.id DESC'); $s->execute([pengguna()['id']]); $data=$s->fetchAll();
+require __DIR__ . '/../inc/header.php';
+?>
+<section class="page-heading"><div class="container"><div class="section-kicker">Akun pemilih</div><h1>Riwayat Pembayaran dan Voting</h1><p>Lihat status setiap transaksi dukungan Anda.</p></div></section><section class="container py-5"><div class="surface-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nomor Transaksi</th><th>Finalis</th><th>Kategori</th><th>Jumlah</th><th>Status</th><th>Tanggal</th><th></th></tr></thead><tbody><?php foreach($data as $p): ?><tr><td class="fw-bold"><?= e($p['merchant_order_id']) ?></td><td><?= e($p['nama_kontestan']) ?><div class="small-muted">No. <?= e($p['nomor_peserta']) ?></div></td><td><?= e($p['kategori']) ?></td><td><?= rupiah((int)$p['amount']) ?></td><td><span class="badge-status <?= $p['status']==='Berhasil'?'badge-berhasil':($p['status']==='Menunggu'?'badge-menunggu':'badge-gagal') ?>"><?= e($p['status']) ?></span></td><td><?= e(date('d/m/Y H:i',strtotime($p['created_at']))) ?></td><td><a class="btn btn-sm btn-outline-dark rounded-pill" href="<?= e(url('pages/status-pembayaran.php?order='.urlencode($p['merchant_order_id']))) ?>">Detail</a></td></tr><?php endforeach; ?><?php if(!$data): ?><tr><td colspan="7" class="text-center text-muted py-5">Belum ada transaksi.</td></tr><?php endif; ?></tbody></table></div></div></section>
+<?php require __DIR__ . '/../inc/footer.php'; ?>

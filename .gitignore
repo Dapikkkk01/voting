@@ -1,0 +1,3 @@
+/config/duitku.local.php
+/uploads/*
+!/uploads/.gitkeep

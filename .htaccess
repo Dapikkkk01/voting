@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(README\.md|SUMBER_FOTO\.txt)$">
+  Require all denied
+</FilesMatch>

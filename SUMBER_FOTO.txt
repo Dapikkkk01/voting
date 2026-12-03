@@ -1,0 +1,23 @@
+SUMBER DATA DAN FOTO FINALIS KAKANG SENDUK PONOROGO 2026
+
+Data proyek diperbarui berdasarkan sumber berikut:
+
+1. Halaman finalis Kakang (10 potret resmi dengan nama dan nomor peserta pada poster):
+   https://votepoly.com/kakangsendukponorogo2026kakang?lang=id
+2. Halaman finalis Senduk (10 potret resmi dengan nama dan nomor peserta pada poster):
+   https://votepoly.com/kakangsendukponorogo2026senduk?lang=id
+3. Konfirmasi Pemerintah Kabupaten Ponorogo bahwa terdapat 10 pasang / 20 finalis:
+   https://ponorogo.go.id/2026/11/06/10-pasang-finalis-siap-bersaing-di-malam-grand-final-kakang-senduk-ponorogo-2026/
+4. Pengumuman resmi Disbudparpora Ponorogo tentang hasil grand final; nama lengkap pemenang Kakang dan Senduk dikonfirmasi di sini:
+   https://disbudparpora.ponorogo.go.id/berita/grand-final-kakang-senduk-ponorogo-2026-meriah-moreno-azka-evanjiro-dan-nadia-shofi-fatikasari-raih-gelar-utama
+
+DAFTAR NAMA YANG DITAMPILKAN PADA POSTER FINALIS:
+KAKANG: 01 Fahrizal; 03 Alzam; 05 Rizal; 07 Efeel; 09 Viko; 11 Naufal; 13 Moreno; 15 Harjuno; 17 Kenang; 19 Aysar.
+SENDUK: 02 Callysta; 04 Renata; 06 Mozza; 08 Sendy; 10 Nabila; 12 Khalila; 14 Olivia; 16 Nadia; 18 Kayla; 20 Fahriya.
+
+CATATAN PENTING:
+- Nama di atas mengikuti tulisan nama panggilan pada masing-masing poster finalis dan daftar kontestan Votepoly. Jangan mengganti dengan nama lengkap yang tidak dikonfirmasi sumber.
+- Potret yang dipakai adalah foto asli pada poster resmi pemilihan tahun 2026, bukan ilustrasi atau gambar AI.
+- Secara bawaan, foto ditampilkan dari URL sumber asli. Untuk menyimpan gambar ke komputer/server proyek, masuk sebagai administrator > Kelola Finalis > Simpan 20 Potret Resmi. Proses tersebut memerlukan ekstensi cURL aktif dan koneksi internet pada Apache/XAMPP.
+- Pastikan izin penggunaan foto diperoleh sebelum aplikasi dipublikasikan untuk umum atau digunakan secara komersial.
+- Aplikasi ini merupakan proyek pembelajaran dan bukan situs resmi Pemerintah Kabupaten Ponorogo.
